@@ -1,0 +1,99 @@
+object Form4: TForm4
+  Left = 362
+  Height = 240
+  Top = 767
+  Width = 320
+  Caption = 'Form4'
+  ClientHeight = 240
+  ClientWidth = 320
+  DesignTimePPI = 120
+  LCLVersion = '4.2.0.0'
+  object DBGrid1: TDBGrid
+    Left = 21
+    Height = 125
+    Top = 27
+    Width = 250
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource1
+    TabOrder = 0
+  end
+  object Button1: TButton
+    Left = 288
+    Height = 31
+    Top = 83
+    Width = 94
+    Caption = 'сохранить'
+    TabOrder = 1
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 308
+    Height = 31
+    Top = 139
+    Width = 94
+    Caption = 'Отменить'
+    TabOrder = 2
+    OnClick = Button2Click
+  end
+  object IBConnection1: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\base\TYC.FDB'
+    KeepConnection = False
+    Password = 'masterkey'
+    Transaction = SQLTransaction1
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 47
+    Top = 182
+  end
+  object SQLQuery1: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_OPL'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_KLIENTA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'SUMMA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'DATA'
+        DataType = ftDate
+        Precision = -1
+      end>
+    Active = True
+    Database = IBConnection1
+    Transaction = SQLTransaction1
+    SQL.Strings = (
+      ' SELECT * FROM OPLATA'
+      ''
+    )
+    Params = <>
+    Macros = <>
+    Left = 113
+    Top = 191
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = True
+    Database = IBConnection1
+    Left = 182
+    Top = 201
+  end
+  object DataSource1: TDataSource
+    DataSet = SQLQuery1
+    Left = 271
+    Top = 208
+  end
+end
